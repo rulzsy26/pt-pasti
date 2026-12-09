@@ -28,6 +28,7 @@ export const siteConfig = {
 
 export const showPlaceholders = process.env.NODE_ENV !== "production";
 
+export const dummyMode = showPlaceholders;
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.url).toString();
 }
