@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0a1c2e;
+  --color-navy-900: #102a43;
+  --color-navy-800: #1a3b5a;
+  --color-navy-700: #254d73;
+  --color-navy-300: #9fb3c8;
+  --color-navy-100: #d9e2ec;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-mist: #f4f6f8;
+  --color-gold-400: #c5a46d;
+  --color-gold-700: #8a6a33;
+
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-navy-900);
+    background: #fff;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-gold-400);
+    color: var(--color-navy-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold-400);
+  }
+}
+
+/* Garis buku besar: motif pengikat halaman hero dan CTA */
+.ledger-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 47px,
+    rgb(255 255 255 / 0.05) 47px,
+    rgb(255 255 255 / 0.05) 48px
+  );
+}
